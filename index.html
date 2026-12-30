@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>スーパーじぃじブラザーズ 62</title>
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-icon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#c8242c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="じぃじ62">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta property="og:title" content="スーパーじぃじブラザーズ 62">
+<meta property="og:description" content="じぃじ62歳のお誕生日おめでとう！">
+<meta property="og:image" content="https://masatti92.github.io/jiiji62/thumb.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=DotGothic16&family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: お祝いの夜、にぎやかで温かい
+   IDEA: 富士山の見える野山のアクションコース（紅白のご祝儀箱に入ったゲーム機）
+   PICTURE: 赤いちゃんちゃんこのじぃじが和室を走るキャンバス
+   COLOUR/TYPE: 深いワイン色の会場、シャンパンゴールド、ネクタイの黄色 / Dela Gothic One + M PLUS Rounded
+   LAYOUT: 小さなタイトル → ゲーム画面 → 遊び方 */
+:root{color-scheme:light dark;--bg:light-dark(#fbf3e4,#1d0f1a);--ink:light-dark(#2a1422,#f8ead6);--gold:#e9b949;--wine:#5a1f3f;--soft:light-dark(#7a5a63,#c9b2a8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{touch-action:manipulation;-webkit-tap-highlight-color:transparent}body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "M PLUS Rounded 1c",system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{max-width:1000px;margin:0 auto;padding:20px max(4vw,14px) 10px;display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font:400 clamp(20px,5.8vw,44px)/1.05 "Dela Gothic One",sans-serif;margin:0;letter-spacing:.02em}
+h1 span{color:var(--gold)}
+.date{font-weight:800;color:var(--soft);font-size:15px}
+</style>
+<style>
+#intro{position:fixed;inset:0;z-index:100;overflow:hidden;color:#fff;cursor:pointer;user-select:none;-webkit-user-select:none;background:#000;touch-action:manipulation}
+#intro[hidden]{display:none}
+.ip{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s}
+#intro[data-p="1"] .p1,#intro[data-p="2"] .p2,#intro[data-p="3"] .p3,#intro[data-p="2"] .ibg,#intro[data-p="3"] .ibg{opacity:1;visibility:visible}
+.p1 small{font:400 clamp(12px,3.4vmin,18px)/1.6 "DotGothic16",monospace;letter-spacing:.3em;color:#bbb}
+.p1 b{font:400 clamp(20px,6vmin,40px)/1.3 "Dela Gothic One",sans-serif;letter-spacing:.06em;margin:10px 0}
+#intro[data-p="1"] .p1>*{animation:rise 1s ease both}#intro[data-p="1"] .p1>*:nth-child(2){animation-delay:.25s}#intro[data-p="1"] .p1>*:nth-child(3){animation-delay:.5s}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.ibg{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .6s;background:radial-gradient(circle at 50% 42%,#ff6a4d 0,#c8242c 40%,#4a0a14 100%)}
+.ibg::before{content:"";position:absolute;left:50%;top:42%;width:240vmax;height:240vmax;margin:-120vmax 0 0 -120vmax;background:repeating-conic-gradient(rgba(255,215,94,.16) 0 8deg,transparent 8deg 16deg);animation:spin 30s linear infinite}
+.ibg::after{content:"";position:absolute;inset:0;background-image:radial-gradient(#ffd75e 1.6px,transparent 2px),radial-gradient(#fff 1.4px,transparent 2px);background-size:52px 52px,74px 74px;background-position:0 0,26px 40px;opacity:.45;animation:fall 7s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}@keyframes fall{to{background-position:0 52px,26px 114px}}
+.iface{width:clamp(110px,30vmin,220px);aspect-ratio:144/196;border-radius:50%;border:clamp(5px,1.4vmin,10px) solid #ffd75e;box-shadow:0 0 0 clamp(3px,.8vmin,6px) #c8242c,0 14px 40px rgba(0,0,0,.45);background:#fff url(face.png) center/cover}
+.p2 .iface{animation:hop .7s ease-in-out infinite}
+.iapp{width:clamp(150px,40vmin,280px);aspect-ratio:1;border-radius:22%;border:clamp(4px,1vmin,7px) solid #fff;box-shadow:0 0 0 clamp(3px,.8vmin,6px) #ffd75e,0 16px 44px rgba(0,0,0,.5);background:#fff url(icon.png) center/cover}
+.p3 .iapp{width:clamp(130px,34vmin,240px)}.p3 .iapp+.ilogo{margin-top:2.4vmin}
+@keyframes hop{50%{transform:translateY(-14px) rotate(4deg)}}
+.nl{margin-top:24px;font:400 clamp(16px,4.6vmin,26px)/1 "DotGothic16",monospace;letter-spacing:.2em;text-shadow:0 3px 0 #4a0a14}
+.nl i{font-style:normal;animation:blink 1s steps(1) infinite}.nl i:nth-child(2){animation-delay:.2s}.nl i:nth-child(3){animation-delay:.4s}
+@keyframes blink{50%{opacity:0}}
+.bar{position:relative;width:min(78vw,420px);height:18px;margin-top:18px;border:3px solid #fff;border-radius:12px;background:rgba(40,6,14,.6)}
+.bar>div{position:absolute;inset:2px auto 2px 2px;width:0;max-width:calc(100% - 4px);border-radius:8px;background:linear-gradient(90deg,#ffd75e,#ff9b3d)}
+.bar>span{position:absolute;top:50%;width:30px;height:38px;margin:-24px 0 0 -15px;border-radius:50%;border:2px solid #ffd75e;background:#fff url(face.png) center/cover;left:0}
+.pct{margin-top:10px;font:400 clamp(14px,3.6vmin,20px)/1 "DotGothic16",monospace}
+.tip{position:absolute;bottom:max(6vh,20px);left:0;right:0;font:400 clamp(13px,3.4vmin,18px)/1.4 "DotGothic16",monospace;color:#ffe9b0;padding:0 16px}
+.p3 .iface{animation:pop .7s cubic-bezier(.3,1.7,.5,1) .55s both,hop 1.6s ease-in-out 1.3s infinite}
+@keyframes pop{from{transform:scale(0) rotate(-30deg)}}
+.ilogo{margin:clamp(-26px,-5vmin,-14px) 0 0;padding:1.6vmin 5vmin 2.4vmin;background:linear-gradient(#f05a48,#b8242c);border:clamp(4px,1vmin,8px) solid #ffd75e;border-radius:2.6vmin;box-shadow:0 1.4vmin 0 #7a1418,0 3vmin 5vmin rgba(0,0,0,.35);transform:rotate(-3deg);animation:slam .55s cubic-bezier(.2,1.5,.4,1) both,shake .35s .5s}
+@keyframes slam{from{transform:scale(3.2) rotate(-3deg);opacity:0}}
+@keyframes shake{25%{translate:-8px 4px}50%{translate:7px -5px}75%{translate:-4px 3px}}
+.ilogo span{display:block;font-family:"Dela Gothic One",sans-serif;font-weight:400;line-height:1;-webkit-text-stroke:.09em #3d0a10;paint-order:stroke fill}
+.ilogo .l1{font-size:clamp(14px,5vmin,30px);color:#ffd75e;letter-spacing:.25em}
+.ilogo .l2{font-size:clamp(46px,18vmin,120px);margin:.5vmin 0}
+.ilogo .l3{font-size:clamp(20px,7.4vmin,48px);color:#ffd75e}.ilogo .l3 b{font-weight:400;color:#fff;font-size:1.4em}
+.isub{margin-top:3vmin;font:400 clamp(13px,3.8vmin,22px)/1 "DotGothic16",monospace;background:#fff;color:#c8242c;padding:8px 16px;border-radius:999px;box-shadow:0 4px 0 #7a1418;animation:rise .6s 1.1s both}
+.tap{position:absolute;bottom:max(9vh,34px);left:0;right:0;font:400 clamp(20px,6vmin,34px)/1 "DotGothic16",monospace;letter-spacing:.12em;text-shadow:0 3px 0 #4a0a14,0 0 18px #ffd75e;animation:rise .5s 1.4s both,blink 1.2s steps(1) 1.9s infinite}
+.ifoot{position:absolute;bottom:14px;left:16px;right:16px;display:flex;justify-content:space-between;font:400 12px/1 "DotGothic16",monospace;opacity:.8}
+.spark{position:absolute;color:#ffe48a;font-size:20px;text-shadow:0 0 10px #fff;animation:tw 1.6s ease-in-out infinite;pointer-events:none}
+@keyframes tw{0%,100%{transform:scale(.2);opacity:0}50%{transform:scale(1) rotate(45deg);opacity:1}}
+#intro.out{animation:iout .8s ease forwards}
+#intro.out::after{content:"";position:absolute;inset:0;background:#fff;animation:fl .8s ease forwards}
+@keyframes fl{0%{opacity:0}20%{opacity:1}100%{opacity:0}}
+@keyframes iout{0%,30%{opacity:1}100%{opacity:0}}
+</style>
+<div id="intro" data-p="1" role="button" tabindex="0" aria-label="タップしてはじめる">
+ <div class="ip p1"><small>じぃじ生誕</small><b>62周年 記念作品</b><small>PRESENTS</small></div>
+ <div class="ibg"></div>
+ <div class="ip p2">
+  <div class="iface iapp"></div>
+  <div class="nl">NOW LOADING<i>.</i><i>.</i><i>.</i></div>
+  <div class="bar"><div id="ibar"></div><span id="irun"></span></div>
+  <div class="pct" id="ipct">0%</div>
+  <div class="tip" id="itip"></div>
+ </div>
+ <div class="ip p3" id="ip3">
+  <div class="iface iapp"></div>
+  <h1 class="ilogo"><span class="l1">スーパー</span><span class="l2">じぃじ</span><span class="l3">ブラザーズ <b>62</b></span></h1>
+  <div class="isub">62歳のお誕生日おめでとう！</div>
+  <div class="tap">TAP TO START</div>
+  <div class="ifoot"><span>© 2026 じぃじ62周年記念</span><span>Ver. 62.0</span></div>
+ </div>
+</div>
+<header class="top"><h1>スーパーじぃじブラザーズ<span> 62</span></h1><div class="date">2026.12.30 62歳のお誕生日おめでとう</div></header>
+
+<style>
+.wrap{max-width:1000px;margin:0 auto;padding:0 max(4vw,10px)}
+.box{position:relative;border-radius:22px;padding:10px;background:linear-gradient(145deg,#f3cf6b,#c08a22);box-shadow:0 14px 40px rgba(60,10,40,.35)}
+.box::before,.box::after{content:"";position:absolute;background:#c8324f;z-index:0}
+.box::before{left:50%;top:0;bottom:0;width:18px;transform:translateX(-50%)}
+.box::after{top:50%;left:0;right:0;height:18px;transform:translateY(-50%)}
+.stage{position:relative;z-index:1;border-radius:14px;overflow:hidden;aspect-ratio:16/9;min-height:300px;max-height:72vh;width:100%;background:#2b1024;touch-action:manipulation;user-select:none;-webkit-user-select:none;cursor:pointer}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:16px;background:rgba(30,8,24,.55);color:#fff4df}
+.ov[hidden]{display:none}
+.ov h2{font:400 clamp(26px,6vw,46px)/1.1 "Dela Gothic One",sans-serif;margin:0;color:#ffd75e;text-shadow:0 3px 0 #7a1d3e}
+.ov p{margin:0;max-width:30em;font-weight:500}
+.ov .big{font:400 clamp(30px,7vw,52px)/1 "Dela Gothic One",sans-serif;color:#fff}
+.btn{font:800 18px/1 "M PLUS Rounded 1c",sans-serif;min-height:48px;padding:0 28px;border:0;border-radius:999px;background:#ffd75e;color:#4a1230;box-shadow:0 4px 0 #a26f12;cursor:pointer}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #a26f12}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.msg{font-weight:800;color:#ffd75e}
+</style>
+<main class="wrap">
+ <div class="box">
+  <div class="stage" id="stage">
+   <canvas id="cv"></canvas>
+   <button type="button" class="snd" id="snd" aria-pressed="true" aria-label="BGMをオフにする">♪</button>
+   <button type="button" class="snd" id="bPause" style="left:54px;font-size:15px;letter-spacing:1px" aria-label="ひと休み" hidden>❚❚</button>
+   <style>.snd{position:absolute;left:8px;top:8px;z-index:5;width:40px;height:40px;padding:0;border-radius:999px;border:2px solid rgba(255,244,223,.6);background:rgba(30,8,24,.55);color:#fff4df;font:800 20px/1 sans-serif;cursor:pointer}.snd[aria-pressed=false]{opacity:.6;text-decoration:line-through}.snd:focus-visible{outline:3px solid #fff}</style>
+   <style>
+   .stage{container-type:size}
+   .ts{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding:4cqh 4cqw 0;gap:2.6cqh;text-align:center;color:#fff}
+   .ts[hidden]{display:none}
+   .hb2{font:400 clamp(11px,4.2cqh,18px)/1 "DotGothic16",monospace;color:#fff;background:#d8323a;padding:.9cqh 2.4cqw;border-radius:4px;box-shadow:0 .5cqh 0 #7a1418;letter-spacing:.06em}
+   .logo2{margin:0;padding:1.4cqh 4.4cqw 2cqh;background:linear-gradient(#f05a48,#b8242c);border:.8cqh solid #ffd75e;border-radius:2.4cqh;box-shadow:0 1.2cqh 0 #7a1418,0 2.4cqh 3cqh rgba(0,0,0,.25);transform:rotate(-2deg);animation:drop .7s cubic-bezier(.3,1.6,.5,1) both}
+   @keyframes drop{from{transform:translateY(-40cqh) rotate(-2deg)}}
+   .logo2 span{display:block;font-family:"Dela Gothic One",sans-serif;font-weight:400;line-height:1;-webkit-text-stroke:.09em #3d0a10;paint-order:stroke fill}
+   .logo2 .l1{font-size:clamp(12px,5cqh,26px);color:#ffd75e;letter-spacing:.2em}
+   .logo2 .l2{font-size:clamp(30px,14cqh,80px);color:#fff;margin:.4cqh 0}
+   .logo2 .l3{font-size:clamp(15px,6.6cqh,38px);color:#ffd75e}.logo2 .l3 b{font-weight:400;color:#fff;font-size:1.4em}
+   .menu{background:rgba(26,16,48,.78);border:3px solid #fff;border-radius:10px;padding:1cqh 2.4cqw;display:flex;flex-direction:column;box-shadow:0 .8cqh 0 rgba(0,0,0,.25)}
+   .menu button{display:grid;grid-template-columns:1.2em auto minmax(4.5em,auto);align-items:center;gap:8px;min-height:max(34px,9cqh);background:none;border:0;color:#fff;font:400 clamp(15px,6cqh,24px)/1 "DotGothic16",monospace;cursor:pointer;padding:0 4px;text-align:left}
+   .menu button::before{content:"▶";color:#ffd75e;visibility:hidden}
+   .menu button[aria-current=true]::before{visibility:visible;animation:blink .8s steps(1) infinite}
+   .menu button[aria-current=true]{color:#ffd75e}
+   .menu button:focus-visible{outline:2px solid #ffd75e}
+   .menu .sc{font-size:.62em;color:#cfc6e6;text-align:right}
+   @keyframes blink{50%{opacity:0}}
+   .press{font:400 clamp(11px,4cqh,17px)/1 "DotGothic16",monospace;color:#fff;text-shadow:0 2px 0 #3d0a10,0 0 6px #3d0a10;animation:blink 1.1s steps(1) infinite}
+   .copy{position:absolute;bottom:1.6cqh;right:3cqw;font:400 clamp(10px,3.2cqh,13px)/1 "DotGothic16",monospace;color:#fff;text-shadow:0 1px 0 #3d0a10}
+   @container (max-width:520px){.ts{gap:2cqh;padding-top:3cqh}.logo2 .l2{font-size:clamp(28px,12cqh,60px)}.copy{display:none}.press{display:none}}
+   </style>
+   <div class="ts" id="ovStart">
+    <div class="hb2">62歳のお誕生日おめでとう</div>
+    <h2 class="logo2"><span class="l1">スーパー</span><span class="l2">じぃじ</span><span class="l3">ブラザーズ <b>62</b></span></h2>
+    <button type="button" class="btn go2" id="bStart">スタート</button>
+    <div class="copy">© 2026 じぃじ62歳記念</div>
+   </div>
+   <style>
+   .go2{font:400 clamp(18px,7.5cqh,30px)/1 "Dela Gothic One",sans-serif;min-height:max(48px,13cqh);padding:0 clamp(28px,8cqw,56px);border:3px solid #fff;animation:pulse2 1.2s ease-in-out infinite}
+   @keyframes pulse2{50%{transform:scale(1.07)}}
+   .cs{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3cqh;padding:3cqh 4cqw;background:rgba(26,16,48,.55);color:#fff}
+   .cs[hidden]{display:none}
+   .cs h3{display:flex;align-items:center;margin:0;font:400 clamp(18px,7cqh,34px)/1.1 "Dela Gothic One",sans-serif;color:#ffd75e;text-shadow:0 3px 0 #3d0a10}
+   .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.6cqw;width:min(100%,640px)}
+   .card{display:flex;flex-direction:column;align-items:center;gap:1.4cqh;padding:0 0 2cqh;border:4px solid var(--c);border-radius:16px;background:#fffdf8;color:#2a1422;cursor:pointer;overflow:hidden;box-shadow:0 6px 0 var(--d);transition:transform .15s}
+   .card[aria-current=true]{transform:translateY(-6px) scale(1.04);box-shadow:0 10px 0 var(--d),0 0 0 4px #ffd75e}
+   .card:active{transform:translateY(2px)}
+   .card:focus-visible{outline:3px solid #fff;outline-offset:3px}
+   .cn{align-self:stretch;background:var(--c);color:#fff;font:400 clamp(20px,9cqh,40px)/1 "Dela Gothic One",sans-serif;padding:1.6cqh 0 1.4cqh;-webkit-text-stroke:.06em var(--d);paint-order:stroke fill}
+   .st{font-size:clamp(16px,6cqh,28px);line-height:1;color:#f2a20c;letter-spacing:.08em}.st i{font-style:normal;color:#d9d2c4}
+   .ics{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;min-height:clamp(26px,10cqh,44px)}
+   .ics canvas{width:clamp(26px,10cqh,44px);height:clamp(26px,10cqh,44px)}
+   .card .sc{font:400 clamp(11px,3.6cqh,15px)/1 "DotGothic16",monospace;color:#7a5a63;min-height:1em}
+   .go3{font:800 clamp(13px,4.4cqh,18px)/1 "M PLUS Rounded 1c",sans-serif;background:var(--c);color:#fff;border-radius:999px;padding:1.2cqh 3.4cqw;box-shadow:0 3px 0 var(--d)}
+   </style>
+   <div class="cs" id="ovCourse" hidden>
+    <h3><button type="button" class="back" id="bBack2" aria-label="タイトルにもどる">◀</button>コースをえらぶ</h3>
+    <div class="cards" id="lvl">
+     <button type="button" class="card" data-l="0" style="--c:#4fb83f;--d:#2f7a24"><span class="cn">初級</span><span class="st">★<i>★★</i></span><span class="ics"><canvas data-ico="d"></canvas></span><span class="go3">あそぶ</span><span class="sc"></span></button>
+     <button type="button" class="card" data-l="1" style="--c:#f2a20c;--d:#a86c00"><span class="cn">中級</span><span class="st">★★<i>★</i></span><span class="ics"><canvas data-ico="d"></canvas><canvas data-ico="k"></canvas><canvas data-ico="c"></canvas></span><span class="go3">あそぶ</span><span class="sc"></span></button>
+     <button type="button" class="card" data-l="2" style="--c:#e2403f;--d:#9a1f22"><span class="cn">上級</span><span class="st">★★★</span><span class="ics"><canvas data-ico="k"></canvas><canvas data-ico="c"></canvas><canvas data-ico="t"></canvas><canvas data-ico="f"></canvas></span><span class="go3">あそぶ</span><span class="sc"></span></button>
+    </div>
+   </div>
+   <style>
+   .os{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:4cqw;padding:4cqh 5cqw;color:#fff4df;background:radial-gradient(circle at 30% 50%,#d4483f 0,#8c1c24 45%,#3d0a10 100%)}
+   .os[hidden]{display:none}
+   .pv{position:relative;flex:none;height:86cqh;aspect-ratio:3/4;max-width:40cqw;border-radius:18px;background:radial-gradient(circle at 50% 60%,rgba(255,215,94,.35),rgba(255,215,94,0) 65%);}
+   .pv canvas{position:absolute;inset:0;width:100%;height:100%}
+   .pn{position:absolute;left:50%;bottom:2%;transform:translateX(-50%);white-space:nowrap;background:#c8324f;color:#fff;font:400 clamp(12px,4.4cqh,20px)/1 "Dela Gothic One",sans-serif;padding:1.4cqh 3cqh;border-radius:999px;box-shadow:0 .7cqh 0 #7a1d3e}
+   .ocol{display:flex;flex-direction:column;gap:2.4cqh;width:min(100%,420px)}
+   .back{flex:none;width:40px;height:40px;border-radius:50%;border:2px solid rgba(255,244,223,.7);background:rgba(30,8,24,.45);color:#fff4df;font-size:15px;cursor:pointer;margin-right:8px}.back:focus-visible{outline:3px solid #fff}
+   .ocol h3{display:flex;align-items:center;justify-content:center;margin:0;font:400 clamp(18px,7cqh,34px)/1.1 "Dela Gothic One",sans-serif;color:#ffd75e;text-align:center}
+   .og{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.6cqh 1.6cqw}
+   .og button{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 10px;border-radius:12px;border:2px solid rgba(255,244,223,.25);background:rgba(255,244,223,.08);color:#fff4df;font:800 clamp(12px,3.8cqh,16px)/1.1 "M PLUS Rounded 1c",sans-serif;cursor:pointer;text-align:left}
+   .og button[aria-pressed=true]{border-color:#ffd75e;background:rgba(255,215,94,.22)}
+   .og button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+   .og i{flex:none;width:18px;height:18px;border-radius:50%;border:2px solid rgba(255,255,255,.7)}
+   @container (max-width:520px){.os{gap:3cqw;padding:3cqh 3cqw}.pv{height:72cqh;max-width:36cqw}.ocol{gap:1.8cqh}.og button{padding:0 6px;gap:5px}.og i{width:14px;height:14px}.ocol .btn{font-size:15px;padding:0 12px}}
+   </style>
+   <div class="os" id="ovOut" hidden>
+    <div class="pv"><canvas id="pc"></canvas><div class="pn" id="pName"></div></div>
+    <div class="ocol">
+     <h3><button type="button" class="back" id="bBack" aria-label="コースえらびにもどる">◀</button>衣装をえらぶ</h3>
+     <div class="og" id="oGrid"></div>
+     <button class="btn" id="bGo">この衣装で走る！</button>
+    </div>
+   </div>
+   <div class="ov" id="ovPause" hidden>
+    <h2>ひと休み</h2>
+    <p>じぃじもちょっと休憩中…</p>
+    <button class="btn" id="bResume">つづける</button>
+    <button class="btn" id="bQuit" style="background:transparent;color:#fff4df;box-shadow:none;border:2px solid #fff4df">タイトルへもどる</button>
+   </div>
+   <div class="ov" id="ovOver" hidden>
+    <h2 id="oTitle">おつかれ、じぃじ！</h2>
+    <div class="big" id="oScore">0</div>
+    <p id="oBest"></p>
+    <p class="msg" id="oMsg"></p>
+    <button class="btn" id="bRetry">もう一回</button>
+    <button class="btn" id="bTitle" style="background:transparent;color:#fff4df;box-shadow:none;border:2px solid #fff4df">タイトルへ</button>
+   </div>
+  </div>
+ </div>
+</main>
+<style>
+.pad{position:relative;overflow:hidden;max-width:1000px;margin:14px auto 20px;width:calc(100% - 2*max(4vw,10px));min-height:clamp(120px,30vh,280px);border-radius:22px;border:3px dashed var(--gold);background:light-dark(#fff6df,#2a1622);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--ink);cursor:pointer}
+.pad[hidden]{display:none}
+.pad svg{width:56px;height:56px;animation:padb 1s ease-in-out infinite}
+@keyframes padb{50%{transform:translateY(-8px)}}
+.pad b{font:400 clamp(20px,6vw,30px)/1 "Dela Gothic One",sans-serif;color:#d8323a}
+.pad .rp{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:rgba(242,162,12,.45);animation:rp .45s ease-out forwards;pointer-events:none}
+@keyframes rp{to{transform:scale(9);opacity:0}}
+.pad.hit{background:light-dark(#ffe9b0,#3a2030)}
+</style>
+<div class="pad" id="pad" hidden aria-hidden="true">
+ <svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="26" fill="#d8323a"/><path d="M28 14 40 28H32V42H24V28H16Z" fill="#fff"/></svg>
+ <b>タップでジャンプ</b>
+</div>
+
+
+
+
+<script>
+{
+const cv=document.getElementById('cv'),mc=cv.getContext('2d'),stage=document.getElementById('stage');
+const H=360,GY=300,PX=84;let W=640,S=1;
+function fit(){const r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1;cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);S=r.height/H;W=r.width/S;mc.setTransform(S*d,0,0,S*d,0,0)}
+const ro=new ResizeObserver(fit);ro.observe(cv);fit();
+
+const DIFF=[{n:'初級',len:4500,s0:200,sm:320,l0:0,lm:1,ev:-35,big:0,gt:['d'],crow:0,kite:0,fire:0},
+ {n:'中級',len:7000,s0:220,sm:360,l0:.3,lm:1,ev:-40,big:0,gt:['d','d','k'],crow:.35,kite:0,fire:0},
+ {n:'上級',len:9500,s0:250,sm:420,l0:.6,lm:1,ev:-50,big:0,gt:['d','k','k'],crow:.45,kite:.4,fire:.6}];
+let lvl=1,bests=[0,0,0];try{lvl=Math.min(2,+localStorage.getItem('jiiRunLvl')||0);bests=DIFF.map((d,i)=>+localStorage.getItem('jiiRunBest'+i)||0)}catch(e){}
+let best=bests[lvl];
+const face=new Image();face.src='face.png';
+let stageT=0,goalX=0,c=mc,inv=0,st='title',p,ground,plats,blocks,enemies,items,parts,cam,genX,bonus,speed,bannerT,nextMile,ph=0,flash=0,cloud=null,scroll=0,SHY=GY;
+const T=30,PH=92;
+const msgs=['じぃじ、62歳のお誕生日おめでとう！','いつまでも元気で長生きしてね','じぃじ、まだまだ走れるね！','また孫たちと一緒に遊ぼうね','来年も一緒にお祝いしようね！'];
+function reset(){p={y:GY,vy:0,j:0,py:GY,g:1,sx:PX,wx:PX,big:DIFF[lvl].big,gt:0};ground=[];plats=[];blocks=[];enemies=[];items=[];parts=[];goalX=0;cam=0;bonus=0;speed=DIFF[lvl].s0;bannerT=0;nextMile=500;inv=0;cloud=null;scroll=0;
+ {const L=T*(28+Math.floor(Math.random()*8));G(-200,GY,L+200);genX=L}blocks.push({x:T*12,y:GY-160,w:T,used:0,b:0});items.push({x:T*20,y:GY-10,w:28,h:26,k:'peach'});arc(T*25,4,GY-40,50)}
+function G(x,y,w){ground.push({x,y,w,g:1})}
+reset();
+const score=()=>Math.floor(cam/10)+bonus;
+function arc(x0,n,yTop,h){for(let i=0;i<n;i++){const t=n>1?i/(n-1):.5;items.push({x:x0+i*34,y:yTop-Math.sin(t*Math.PI)*h,w:28,h:26,k:'cake'})}}
+const ESZ={d:[28,32],k:[28,26],c:[30,22],t:[34,28],f:[24,24]};
+function foe(x,y,t='d'){const [w,h]=ESZ[t];enemies.push({x,y,by:y,t,vx:t==='c'?-70:t==='t'?-170:t==='f'?0:DIFF[lvl].ev,w,h,a:1,sq:0,tt:Math.random()*3})}
+const walker=()=>{const g=DIFF[lvl].gt;return g[Math.floor(Math.random()*g.length)]};
+function gen(){
+ const g0=genX,D=DIFF[lvl],R=Math.random,lv=Math.min(DIFF[lvl].lm,DIFF[lvl].l0+cam/6000),k=R();
+ if(k<.26){const gw=T*(2+Math.floor(R()*(1+lv*1.6)));arc(genX+gw/2-34,3,GY-50,70);if(R()<D.fire)foe(genX+gw/2-12,H+30,'f');genX+=gw;const len=T*(6+Math.floor(R()*5));G(genX,GY,len);genX+=len}
+ else if(k<.46){const len=T*(5+Math.floor(R()*4)),hi=GY-T;G(genX,GY,T*2);G(genX+T*2,hi,len);arc(genX+T*3,3,hi-40,30);
+  if(R()<.5+lv*.3)foe(genX+T*2+len-T*2,hi,walker());G(genX+T*2+len,GY,T*3);genX+=T*5+len}
+ else if(k<.68){const len=T*13;G(genX,GY,len);plats.push({x:genX+T*2,y:GY-130,w:T*4});items.push({x:genX+T*3,y:GY-140,w:28,h:26,k:'cake'});
+  blocks.push({x:genX+T*7,y:GY-160,w:T,used:0,b:0},{x:genX+T*8,y:GY-160,w:T,used:0,b:0});
+  if(R()<.6){plats.push({x:genX+T*9,y:GY-220,w:T*3});items.push({x:genX+T*10,y:GY-230,w:28,h:26,k:R()<.35?'peach':'cake'})}
+  if(R()<.45+lv*.35)foe(genX+T*11,GY,walker());genX+=len}
+ else if(k<.84){G(genX,GY,T*2);plats.push({x:genX+T*3.5,y:GY-100,w:T*3});arc(genX+T*3.5,3,GY-125,20);if(R()<D.fire)foe(genX+T*2.3,H+30,'f');genX+=T*7.5;const len=T*6;G(genX,GY,len);genX+=len}
+ else{const len=T*14;G(genX,GY,len);const n=1+Math.floor(R()*(1+lv*2));for(let i=0;i<n;i++)foe(genX+T*(6+i*3),GY,walker());
+  blocks.push({x:genX+T*3,y:GY-160,w:T,used:0,b:0});genX+=len}
+ if(R()<D.crow)foe(g0+(genX-g0)*.6,GY-115-R()*30,'c');
+ if(R()<D.kite)foe(genX,GY-70-R()*50,'t');
+}
+function jump(){
+ if(st!=='play')return;
+ if(p.j<2){sfx('jump');p.vy=p.j===0?-760:-620;p.j++;p.g=0;puff(p.wx+14,p.y,6,'#fff4df')}
+}
+function puff(x,y,n,col){for(let i=0;i<n;i++)parts.push({x,y,vx:(Math.random()-.5)*160,vy:-Math.random()*120,l:.5,c:col,r:0,s:3,w:1})}
+function pts(x,y,t,col){parts.push({x,y,vx:0,vy:-70,l:.9,c:col||'#fff',r:0,s:6,w:1,txt:t})}
+function confetti(){const cols=['#ffd75e','#ff6b8b','#7fd3ff','#ffffff','#d8323a'];for(let i=0;i<70;i++)parts.push({x:Math.random()*W,y:-10-Math.random()*60,vx:(Math.random()-.5)*80,vy:60+Math.random()*120,l:2.4,c:cols[i%5],r:Math.random()*6,s:5})}
+const PHt=()=>p.big?92:60,PWt=()=>p.big?20:14;
+function grow(){if(!p.big){p.big=1;p.gt=.7;sfx('grow');puff(p.wx+14,p.y-40,16,'#ff8a80');pts(p.wx+14,p.y-110,'でかじぃじ！','#ff6b6b')}else{bonus+=100;sfx('cake');puff(p.wx+14,p.y-40,10,'#ffd75e');pts(p.wx+14,p.y-110,'+100','#ff6b6b')}}
+function hurt(){if(p.big){p.big=0;p.gt=.7;inv=1.8;sfx('shrink');flash=.15;return false}sfx('hit');over();return true}
+function rescue(){if(hurt())return true;inv=2.4;p.sx=PX;p.wx=cam+PX;cloud={x:cam+PX-25,y:GY-150,w:80,t:2.6};p.y=GY-150;p.py=p.y;p.vy=0;p.j=0;return false}
+function bump(s){s.b=.15;sfx('bump');if(blocks.includes(s)&&!s.used){s.used=1;
+ if(!p.big){items.push({x:s.x+1,y:s.y,w:28,h:26,k:'peach',mv:1,vx:speed*1.25,vy:-420});sfx('pop')}
+ else{bonus+=50;sfx('cake');pts(s.x+15,s.y-40,'+50','#ffd75e');parts.push({x:s.x+1,y:s.y,vx:0,vy:-260,l:.6,c:'cake',r:0,s:0,w:1,cake:1});puff(s.x+15,s.y,10,'#ffd75e')}}}
+function update(dt){
+ ph+=dt*speed/22;
+ const upParts=()=>{parts.forEach(q=>{q.x+=q.vx*dt;q.y+=q.vy*dt;q.vy+=q.s>4?10*dt:300*dt;q.r+=dt*6;q.l-=dt});parts=parts.filter(q=>q.l>0)};
+ if(st!=='play'){upParts();return}
+ speed=Math.min(DIFF[lvl].sm,speed+3*dt);if(inv>0)inv-=dt;if(p.gt>0)p.gt-=dt;cam+=speed*dt;scroll=cam;
+ while(!goalX&&genX<cam+W+300){if(genX>=DIFF[lvl].len){G(genX,GY,T*40);goalX=genX+T*9;genX+=T*40}else gen()}
+ if(goalX&&p.wx>goalX+10){finish(true);return}
+ if(cloud){cloud.x=cam+p.sx-25;cloud.t-=dt;if(cloud.t<=0)cloud=null}
+ const solids=ground.concat(plats,blocks),HH=PHt(),PW=PWt();
+ // horizontal
+ const px1=p.wx+6+PW;let wx=cam+Math.min(PX,p.sx+70*dt);
+ for(const s of solids){const x0=wx+6,x1=x0+PW,bot=s.g?H+999:s.y+T;
+  if(x1>s.x&&x0<s.x+s.w&&p.y>s.y+.5&&p.y-HH<bot){
+   if(s.g&&p.y-s.y<=34){p.y=s.y;p.vy=Math.min(p.vy,0);continue}
+   if(px1<=s.x+3)wx=s.x-PW-6}}
+ p.wx=wx;p.sx=wx-cam;
+ if(p.sx<-24){if(rescue())return}
+ // vertical
+ const x0=p.wx+6,x1=x0+PW,ov=o=>x1>o.x&&x0<o.x+o.w;
+ p.py=p.y;p.vy=Math.min(900,p.vy+2000*dt);p.y+=p.vy*dt;let on=false;
+ for(const s of solids.concat(cloud?[cloud]:[])){if(!ov(s))continue;
+  if(p.vy>=0&&p.py<=s.y+(s.g?34:1)&&p.y>=s.y){p.y=s.y;p.vy=0;on=true}
+  else if(p.vy<0&&!s.g&&s!==cloud&&p.py-HH>=s.y+T-1&&p.y-HH<s.y+T){p.y=s.y+T+HH;p.vy=60;bump(s)}}
+ if(on){p.j=0;p.g=1}else p.g=0;
+ blocks.forEach(b=>{if(b.b>0)b.b-=dt});plats.forEach(b=>{if(b.b>0)b.b-=dt});
+ if(p.y>H+60){if(rescue())return}
+ for(const e of enemies){
+  if(!e.a){e.sq-=dt;if(e.t==='c'||e.t==='t'){e.y+=220*dt}continue}
+  if(e.x>cam+W+(e.t==='t'?20:60))continue;
+  e.tt+=dt;
+  if(e.t==='d'||e.t==='k'){e.x+=e.vx*dt;const cx=e.x+14;if(!ground.some(g=>g.y===e.y&&cx>=g.x&&cx<=g.x+g.w)){e.vx*=-1;e.x+=e.vx*dt*2}}
+  else if(e.t==='c'){e.x+=e.vx*dt;e.y=e.by+Math.sin(e.tt*3)*30}
+  else if(e.t==='t'){e.x+=e.vx*dt;e.y=e.by+Math.sin(e.tt*5)*4}
+  else if(e.t==='f'){const u=e.tt%2.4;e.y=u<1.2?H+30-Math.sin(u/1.2*Math.PI)*(H+30-(GY-150)):H+60}
+  const cx=e.x+e.w/2;
+  if(x1>e.x+3&&x0<e.x+e.w-3&&p.y>e.y-e.h+2&&p.y-HH<e.y-2){
+   const stompable=e.t!=='k'&&e.t!=='f';
+   if(stompable&&p.vy>0&&p.py<=e.y-e.h+14){e.a=0;e.sq=.6;p.vy=-520;p.j=1;bonus+=100;sfx('stomp');puff(cx,e.y-10,12,'#fff4df');pts(cx,e.y-44,'+100','#ffffff')}
+   else if(inv<=0){if(hurt())return}}
+ }
+ for(const it of items){
+  if(it.mv){it.vy=Math.min(900,it.vy+1500*dt);const py=it.y;it.x+=it.vx*dt;it.y+=it.vy*dt;
+   for(const s of ground){if(it.x+24>s.x&&it.x+4<s.x+s.w&&it.vy>=0&&py<=s.y+34&&it.y>=s.y){it.y=s.y;it.vy=0;it.vx=0}}
+   if(it.y>H+50)it.got=1}
+  if(!it.got&&x1>it.x&&x0<it.x+it.w&&p.y>it.y-it.h&&p.y-HH<it.y){it.got=1;if(it.k==='peach')grow();else{bonus+=50;sfx('cake');puff(it.x+14,it.y-12,10,'#ffd75e');pts(it.x+14,it.y-30,'+50','#ffd75e')}}}
+ const keep=o=>o.x+(o.w||30)>cam-120;
+ ground=ground.filter(keep);plats=plats.filter(keep);blocks=blocks.filter(keep);enemies=enemies.filter(e=>keep(e)&&(e.a||e.sq>0));items=items.filter(o=>keep(o)&&!o.got);
+ if(bannerT>0)bannerT-=dt;
+ upParts();
+ if(flash>0)flash-=dt;
+}
+
+function finish(win){
+ st=win?'clear':'over';document.getElementById('bPause').hidden=true;bgmStop();
+ if(win){sfx('clear');bonus+=1000;pts(p.wx+14,p.y-130,'ゴール +1000','#ffd75e');if(p.big){bonus+=500;setTimeout(()=>pts(p.wx+14,p.y-100,'でかじぃじ +500','#ff6b6b'),400)}confetti();setTimeout(confetti,700)}
+ else{sfx('over');flash=.25}
+ const sc=score();const nb=sc>best;if(nb){best=sc;bests[lvl]=sc;try{localStorage.setItem('jiiRunBest'+lvl,best)}catch(e){}}
+ document.getElementById('oTitle').textContent=win?DIFF[lvl].n+'コース クリア！':'おつかれ、じぃじ！';
+ document.getElementById('oScore').textContent=sc+' 点';
+ document.getElementById('oBest').textContent=DIFF[lvl].n+'コース　'+(nb?'自己ベスト更新！':'ベスト '+best+' 点');
+ document.getElementById('oMsg').textContent=win?'ゴールおめでとう！じぃじ、62歳のお誕生日おめでとう！':msgs[Math.floor(Math.random()*msgs.length)];
+ setTimeout(()=>{if(st==='over'||st==='clear')document.getElementById('ovOver').hidden=false},win?1800:350);
+}
+function over(){finish(false)}
+
+/* ---------- sound ---------- */
+const A={ctx:null,m:null,on:true,play:false,loopT:0,idx:0,timer:0,nz:null};
+try{A.on=localStorage.getItem('jiiRunSnd')!=='0'}catch(e){}
+const BPM=150,NO={C:0,D:2,E:4,F:5,G:7,A:9,B:11},hz=n=>440*Math.pow(2,(NO[n[0]]+(+n.slice(1)+1)*12-69)/12);
+const MEL=[['G4',.75],['G4',.25],['A4',1],['G4',1],['C5',1],['B4',2],['G4',.75],['G4',.25],['A4',1],['G4',1],['D5',1],['C5',2],
+ ['G4',.75],['G4',.25],['G5',1],['E5',1],['C5',1],['B4',1],['A4',2],['F5',.75],['F5',.25],['E5',1],['C5',1],['D5',1],['C5',2]];
+const CH={C:['C3','G3','E3'],G:['G2','D3','B2'],F:['F2','C3','A2']},BARS=['C','G','G','C','C','F','C','G'];
+const LOOP=25,EV=[];
+{let t=0;for(const[n,d]of MEL){EV.push({t,k:'m',f:hz(n),d:d*.9});t+=d}
+ for(let b=0;b<LOOP;b++){const ch=CH[BARS[Math.floor(((b+24)%LOOP)/3)%8]];const pos=(b+2)%3;EV.push({t:b,k:'b',f:hz(pos===0?ch[0]:ch[pos]),d:pos===0?.8:.4})}
+ for(let h=0;h<LOOP*2;h++)EV.push({t:h/2,k:'h'});EV.sort((x,y)=>x.t-y.t)}
+function ensureAudio(){
+ try{if(!A.ctx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;A.ctx=new AC();A.m=A.ctx.createGain();A.m.gain.value=A.on?1:0;A.m.connect(A.ctx.destination);
+  const len=A.ctx.sampleRate*.05,buf=A.ctx.createBuffer(1,len,A.ctx.sampleRate),d=buf.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;A.nz=buf;A.timer=setInterval(tick,40)}
+  if(A.ctx.state==='suspended')A.ctx.resume()}catch(e){}
+}
+function tone(f,at,dur,type,vol,f2){const o=A.ctx.createOscillator(),g=A.ctx.createGain();o.type=type;o.frequency.setValueAtTime(f,at);if(f2)o.frequency.exponentialRampToValueAtTime(f2,at+dur);
+ g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(vol,at+.01);g.gain.exponentialRampToValueAtTime(.0005,at+dur);o.connect(g);g.connect(A.m);o.start(at);o.stop(at+dur+.02)}
+function hat(at){const s=A.ctx.createBufferSource(),f=A.ctx.createBiquadFilter(),g=A.ctx.createGain();s.buffer=A.nz;f.type='highpass';f.frequency.value=6000;g.gain.setValueAtTime(.05,at);g.gain.exponentialRampToValueAtTime(.001,at+.04);s.connect(f);f.connect(g);g.connect(A.m);s.start(at)}
+function tick(){if(!A.play||!A.ctx)return;const now=A.ctx.currentTime,spb=60/BPM;
+ if(A.loopT<now-1){A.loopT=now+.05;A.idx=0}
+ for(let guard=0;guard<200;guard++){const e=EV[A.idx],at=A.loopT+e.t*spb;if(at>now+.2)break;
+  if(at>=now-.02){if(e.k==='m'){tone(e.f,at,e.d*spb,'square',.07);tone(e.f*2,at,Math.min(.12,e.d*spb),'triangle',.025)}else if(e.k==='b')tone(e.f,at,e.d*spb,'triangle',.16);else hat(at)}
+  if(++A.idx>=EV.length){A.idx=0;A.loopT+=LOOP*spb}}}
+function bgmStart(){ensureAudio();if(!A.ctx||A.play)return;A.play=true;A.loopT=A.ctx.currentTime+.08;A.idx=0}
+function bgmStop(){A.play=false}
+function sfx(k){if(!A.ctx||!A.on)return;const t=A.ctx.currentTime+.01;
+ if(k==='jump')tone(420,t,.12,'square',.05,820);
+ else if(k==='cake'){tone(hz('E6'),t,.08,'square',.05);tone(hz('B6'),t+.07,.14,'square',.05)}
+ else if(k==='stomp')tone(700,t,.12,'square',.06,180);
+ else if(k==='bump')tone(160,t,.08,'square',.06,120);
+ else if(k==='grow')['C5','G5','C6','E6','G6'].forEach((n,i)=>tone(hz(n),t+i*.07,.1,'square',.05));
+ else if(k==='shrink')['G5','D5','G4','D4'].forEach((n,i)=>tone(hz(n),t+i*.08,.1,'square',.05));
+ else if(k==='pop')tone(300,t,.18,'triangle',.08,900);
+ else if(k==='clear')[['C5',.12],['E5',.12],['G5',.12],['C6',.3],['G5',.12],['C6',.6]].reduce((tt,[n,d])=>{tone(hz(n),tt,d,'square',.06);tone(hz(n)/2,tt,d,'triangle',.08);return tt+d},t);
+ else if(k==='hit')tone(220,t,.25,'sawtooth',.06,70);
+ else if(k==='over')['C5','E5','G5','C6'].forEach((n,i)=>tone(hz(n),t+i*.13,i===3?.6:.14,'square',.06))}
+function setSnd(on){A.on=on;try{localStorage.setItem('jiiRunSnd',on?'1':'0')}catch(e){}if(A.m)A.m.gain.setTargetAtTime(on?1:0,A.ctx.currentTime,.02);const b=document.getElementById('snd');b.textContent='♪';b.setAttribute('aria-label',on?'BGMをオフにする':'BGMをオンにする');b.setAttribute('aria-pressed',String(on))}
+function start(){reset();{let n;do{n=Math.floor(Math.random()*THEMES.length)}while(THEMES[n]===TH&&Math.random()<.9);TH=THEMES[n]}stageT=2.2;st='play';bgmStart();document.getElementById('ovStart').hidden=true;document.getElementById('ovOver').hidden=true;document.getElementById('ovPause').hidden=true;document.getElementById('bPause').hidden=false}
+
+/* ---------- drawing ---------- */
+function rr(x,y,w,h,r){c.beginPath();c.roundRect?c.roundRect(x,y,w,h,r):c.rect(x,y,w,h)}
+const THEMES=[
+ {n:'あおぞらの富士',sky:['#7cc6f2','#d9f0fb'],sun:'rgba(255,90,70,.9)',mt:'#6f8fb8',cap:'#fbfdff',cl:'rgba(255,255,255,.9)',h:['#7fc96a','#93d47c'],gr:['#4caf3c','#6fd15a','#8fe07a'],soil:'#b5713d',hud:'#4a1218'},
+ {n:'ゆうやけの富士',sky:['#ff9a5c','#ffd6a0'],sun:'rgba(255,70,50,.95)',sunY:150,sunR:40,mt:'#7a4f7c',cap:'#ffe1d6',cl:'rgba(255,224,200,.85)',h:['#c98a4f','#dba068'],gr:['#5a9a3a','#79b84f','#a5d17a'],soil:'#a0602f',hud:'#4a1218'},
+ {n:'よるの富士',sky:['#0f1b3d','#2d3f75'],moon:1,mt:'#26365e',cap:'#cfd8ee',cl:'rgba(200,210,240,.25)',h:['#24503a','#2f6448'],gr:['#2f7a3a','#3f9a4a','#5cb866'],soil:'#7a4f2a',hud:'#fff4df',stars:1},
+ {n:'さくらの富士',sky:['#9fd4f2','#fde8f0'],sun:'rgba(255,110,120,.85)',mt:'#7d93c4',cap:'#ffffff',cl:'rgba(255,255,255,.9)',h:['#8fcf74','#a6dc8a'],gr:['#4caf3c','#6fd15a','#8fe07a'],soil:'#b5713d',hud:'#4a1218',sakura:1},
+ {n:'ゆきの富士',sky:['#a9c6e0','#eef4fa'],sun:'rgba(255,255,255,.8)',mt:'#8fa3c2',cap:'#ffffff',cl:'rgba(255,255,255,.95)',h:['#e6eef6','#f4f8fc'],gr:['#dfe9f3','#ffffff','#ffffff'],soil:'#8a6a4a',hud:'#2a2440',snow:1}
+];
+let TH=THEMES[0];
+function bg(){
+ const g=c.createLinearGradient(0,0,0,GY);g.addColorStop(0,TH.sky[0]);g.addColorStop(1,TH.sky[1]);c.fillStyle=g;c.fillRect(0,0,W,H);
+ if(TH.stars){c.fillStyle='rgba(255,255,255,.8)';for(let i=0;i<40;i++){const x=(i*137.5+ (scroll*.02))%W,y=(i*53)%(GY-140)+8,r=(i%3)*.5+.6;c.globalAlpha=.4+.6*Math.abs(Math.sin(ph*.05+i));c.beginPath();c.arc(W-x,y,r,0,7);c.fill()}c.globalAlpha=1}
+ if(TH.moon){c.fillStyle='#fff6cf';c.beginPath();c.arc(W-90,66,24,0,7);c.fill();c.fillStyle=TH.sky[0];c.beginPath();c.arc(W-80,60,21,0,7);c.fill()}
+ else{c.fillStyle=TH.sun;c.beginPath();c.arc(W-90,TH.sunY||70,TH.sunR||26,0,7);c.fill()}
+ const fx=W*.62-((scroll*.04)%(W+400));
+ for(const mx of [fx,fx+W+400]){c.fillStyle=TH.mt;c.beginPath();c.moveTo(mx-190,GY);c.lineTo(mx-38,120);c.quadraticCurveTo(mx,112,mx+38,120);c.lineTo(mx+190,GY);c.fill();
+  c.fillStyle=TH.cap;c.beginPath();c.moveTo(mx-38,120);c.quadraticCurveTo(mx,112,mx+38,120);c.lineTo(mx+62,155);c.lineTo(mx+40,148);c.lineTo(mx+22,160);c.lineTo(mx,148);c.lineTo(mx-20,162);c.lineTo(mx-40,150);c.lineTo(mx-62,155);c.fill()}
+ const cl=(scroll*.12)%260;c.fillStyle=TH.cl;
+ for(let x=-cl-260;x<W+260;x+=260){[[0,60,18],[20,52,22],[42,60,16]].forEach(([dx,dy,r])=>{c.beginPath();c.arc(x+60+dx,dy,r,0,7);c.fill()});[[0,105,12],[16,98,16],[32,105,11]].forEach(([dx,dy,r])=>{c.beginPath();c.arc(x+190+dx,dy,r,0,7);c.fill()})}
+ const hs=(scroll*.3)%240;
+ for(let x=-hs-240;x<W+240;x+=240){c.fillStyle=TH.h[0];c.beginPath();c.ellipse(x+80,GY+10,110,62,0,Math.PI,0);c.fill();c.fillStyle=TH.h[1];c.beginPath();c.ellipse(x+200,GY+10,70,40,0,Math.PI,0);c.fill();
+  if(TH.sakura){[[40,GY-40],[150,GY-30]].forEach(([tx,ty])=>{c.fillStyle='#7a4f3a';c.fillRect(x+tx-2,ty,4,30);c.fillStyle='#ffc4d6';[[0,-6,14],[-10,2,10],[10,2,10]].forEach(([a,b,r])=>{c.beginPath();c.arc(x+tx+a,ty+b,r,0,7);c.fill()})})}}
+ if(TH.sakura||TH.snow){c.fillStyle=TH.sakura?'#ffb3c9':'#ffffff';const t=performance.now()/1000;for(let i=0;i<26;i++){const x=((i*97+t*(20+i%5*6))%(W+40))-20,y=((i*61+t*(30+i%4*10))%(H+20))-10;c.beginPath();TH.sakura?c.ellipse(W-x,y,3.5,2,t+i,0,7):c.arc(W-x,y,2+(i%3),0,7);c.fill()}}
+}
+function world(){
+ const vx=o=>o.x-cam;
+ for(const g of ground){const x=vx(g);if(x>W||x+g.w<0)continue;
+  c.fillStyle=TH.soil;c.fillRect(x,g.y,g.w,H-g.y+10);c.strokeStyle='rgba(90,45,15,.35)';c.lineWidth=1.5;c.beginPath();
+  for(let yy=g.y+22;yy<H;yy+=22){c.moveTo(x,yy);c.lineTo(x+g.w,yy);for(let xx=x+((yy/22)%2?15:0);xx<x+g.w;xx+=T){c.moveTo(xx,yy);c.lineTo(xx,yy+22)}}c.stroke();
+  c.fillStyle=TH.gr[0];c.fillRect(x,g.y,g.w,9);c.fillStyle=TH.gr[1];for(let xx=x;xx<x+g.w;xx+=12){c.beginPath();c.arc(xx+6,g.y+8,6,0,Math.PI);c.fill()}c.fillStyle=TH.gr[2];c.fillRect(x,g.y,g.w,3)}
+ for(const q of plats){const x=vx(q),qy=q.y-(q.b>0?Math.sin(q.b/.15*Math.PI)*5:0);if(x>W||x+q.w<0)continue;for(let k=0;k<q.w;k+=T){c.fillStyle='#a8682f';rr(x+k+1,qy,T-2,T-2,4);c.fill();c.fillStyle='#c98a4b';c.fillRect(x+k+4,qy+3,T-8,5);c.fillStyle='rgba(60,30,10,.35)';c.fillRect(x+k+4,qy+15,T-8,2)}}
+ for(const b of blocks){const x=vx(b),y=b.y-(b.b>0?Math.sin(b.b/.15*Math.PI)*8:0);if(x>W||x<-T)continue;
+  c.fillStyle=b.used?'#9a7a55':'#f28c28';rr(x+1,y,T-2,T-2,5);c.fill();c.strokeStyle=b.used?'#6e5234':'#b85d10';c.lineWidth=2;c.stroke();
+  if(!b.used){c.fillStyle='#fff';rr(x+12,y+5,6,13,3);c.fill();c.beginPath();c.arc(x+15,y+23,3,0,7);c.fill()}}
+ if(cloud&&!(cloud.t<.8&&Math.floor(cloud.t*10)%2)){const x=vx(cloud);c.fillStyle='#fff';[[10,8,12],[28,2,16],[48,4,14],[66,9,11]].forEach(([dx,dy,r])=>{c.beginPath();c.arc(x+dx,cloud.y+dy,r,0,7);c.fill()})}
+ for(const e of enemies){const x=vx(e);if(x>W+40||x<-50)continue;({d:daruma,k:kuri,c:crow,t:kite,f:fire})[e.t](x,e.y,e)}
+ if(goalX)torii(goalX-cam);
+ items.forEach(it=>(it.k==='peach'?peach:cake)({x:vx(it),y:it.y,mv:it.mv}));
+}
+function peach(it){const x=it.x,y=it.y+(it.mv?0:Math.sin(ph*.2+x*.05)*2),w=Math.sin(ph*.5+x)*2;
+ c.fillStyle='rgba(255,170,150,.3)';c.beginPath();c.arc(x+14,y-12,19,0,7);c.fill();
+ c.fillStyle='#e8484a';c.beginPath();c.moveTo(x-4,y-20+w);c.lineTo(x+4,y-12);c.lineTo(x-4,y-3-w);c.closePath();c.fill();
+ c.beginPath();c.moveTo(x+3,y-12);c.bezierCurveTo(x+8,y-27,x+26,y-26,x+32,y-13);c.bezierCurveTo(x+26,y-1,x+8,y-1,x+3,y-12);c.fill();
+ c.fillStyle='#c92f36';c.beginPath();c.moveTo(x+10,y-22);c.quadraticCurveTo(x+16,y-29,x+22,y-23);c.fill();
+ c.fillStyle='#ffd1c4';c.beginPath();c.moveTo(x+6,y-11);c.bezierCurveTo(x+12,y-5,x+24,y-5,x+31,y-12);c.bezierCurveTo(x+24,y-9,x+12,y-9,x+6,y-11);c.fill();
+ c.strokeStyle='rgba(255,255,255,.55)';c.lineWidth=1;c.beginPath();c.arc(x+14,y-13,4,-1.2,1.2);c.arc(x+19,y-13,4,-1.2,1.2);c.stroke();
+ c.fillStyle='#fff';c.beginPath();c.arc(x+26,y-15,2.6,0,7);c.fill();c.fillStyle='#1a1a1a';c.beginPath();c.arc(x+26.5,y-15,1.4,0,7);c.fill()}
+function torii(x){if(x>W+80||x<-120)return;const y=GY;
+ c.fillStyle='rgba(0,0,0,.18)';c.beginPath();c.ellipse(x+14,y+2,70,5,0,0,7);c.fill();
+ c.fillStyle='#d8323a';c.fillRect(x-38,y-150,12,150);c.fillRect(x+54,y-150,12,150);
+ c.fillStyle='#1a1a1a';c.fillRect(x-41,y-14,18,14);c.fillRect(x+51,y-14,18,14);
+ c.fillStyle='#d8323a';c.fillRect(x-48,y-130,124,10);
+ c.fillStyle='#1a1a1a';c.beginPath();c.moveTo(x-64,y-168);c.quadraticCurveTo(x+14,y-158,x+92,y-168);c.lineTo(x+86,y-156);c.quadraticCurveTo(x+14,y-150,x-58,y-156);c.fill();
+ c.fillStyle='#d8323a';c.fillRect(x-54,y-156,136,9);
+ c.fillStyle='#1a1a1a';c.fillRect(x+2,y-147,24,17);c.fillStyle='#ffd75e';c.font='14px "Dela Gothic One",serif';c.textAlign='center';c.textBaseline='middle';c.fillText('祝',x+14,y-138);
+ c.fillStyle='#fffdf8';rr(x-10,y-118,48,22,4);c.fill();c.fillStyle='#d8323a';c.font='13px "Dela Gothic One",sans-serif';c.fillText('ゴール',x+14,y-107)}
+function kuri(x,y,e){c.fillStyle='rgba(0,0,0,.2)';c.beginPath();c.ellipse(x+14,y+1,14,3,0,0,7);c.fill();
+ if(!e.a)return;const r=Math.sin(ph*.9+e.x)*.15;c.save();c.translate(x+14,y-13);c.rotate(r);
+ c.fillStyle='#3d2210';c.strokeStyle='#fff8e8';c.lineWidth=1;for(let k=0;k<14;k++){const a=k/14*Math.PI*2;c.beginPath();c.moveTo(Math.cos(a-.2)*11,Math.sin(a-.2)*11);c.lineTo(Math.cos(a)*19,Math.sin(a)*19);c.lineTo(Math.cos(a+.2)*11,Math.sin(a+.2)*11);c.fill();c.stroke()}
+ c.fillStyle='#6b3d1a';c.beginPath();c.arc(0,0,13,0,7);c.fill();c.fillStyle='#b8743a';c.beginPath();c.ellipse(-1,2,8,7,0,0,7);c.fill();
+ c.fillStyle='#fff';c.beginPath();c.arc(-5,0,2.6,0,7);c.arc(2,0,2.6,0,7);c.fill();c.fillStyle='#1a1a1a';c.beginPath();c.arc(-5.5,.5,1.3,0,7);c.arc(1.5,.5,1.3,0,7);c.fill();
+ c.strokeStyle='#1a1a1a';c.lineWidth=1.4;c.beginPath();c.moveTo(-8,-4);c.lineTo(-3,-2.5);c.moveTo(5,-4);c.lineTo(0,-2.5);c.stroke();c.restore()}
+function crow(x,y,e){const f=e.a?Math.sin(e.tt*14):0;c.save();c.translate(x+15,y-11);if(!e.a)c.rotate(Math.PI);
+ c.fillStyle='#22222a';c.beginPath();c.ellipse(0,0,13,9,0,0,7);c.fill();c.beginPath();c.arc(-10,-4,7,0,7);c.fill();
+ c.beginPath();c.moveTo(12,-2);c.lineTo(20,-6);c.lineTo(19,4);c.fill();
+ c.fillStyle='#3a3a46';c.beginPath();c.moveTo(-2,-3);c.lineTo(10,-3);c.lineTo(4,-3-16*f);c.fill();
+ c.fillStyle='#f2b632';c.beginPath();c.moveTo(-16,-4);c.lineTo(-23,-2);c.lineTo(-16,-1);c.fill();
+ c.fillStyle='#fff';c.beginPath();c.arc(-11,-6,2.4,0,7);c.fill();c.fillStyle='#d8323a';c.beginPath();c.arc(-11.5,-6,1.2,0,7);c.fill();c.restore()}
+function kite(x,y,e){c.save();c.translate(x+17,y-14);if(!e.a)c.rotate(ph*.3);
+ c.strokeStyle='#d8323a';c.lineWidth=2;c.beginPath();c.moveTo(14,0);for(let k=1;k<5;k++)c.lineTo(14+k*7,Math.sin(e.tt*10+k)*4);c.stroke();
+ c.fillStyle='#fffdf8';c.beginPath();c.moveTo(-17,0);c.lineTo(0,-14);c.lineTo(17,0);c.lineTo(0,14);c.fill();
+ c.fillStyle='#d8323a';c.beginPath();c.moveTo(-17,0);c.lineTo(0,-14);c.lineTo(0,14);c.fill();
+ c.strokeStyle='#8a6a45';c.lineWidth=1;c.beginPath();c.moveTo(-17,0);c.lineTo(17,0);c.moveTo(0,-14);c.lineTo(0,14);c.stroke();
+ c.fillStyle='#1a1a1a';c.beginPath();c.arc(-6,-2,2,0,7);c.arc(5,-2,2,0,7);c.fill();c.strokeStyle='#1a1a1a';c.lineWidth=1.5;c.beginPath();c.moveTo(-9,-7);c.lineTo(-3,-5);c.moveTo(8,-7);c.lineTo(2,-5);c.stroke();c.restore()}
+function fire(x,y,e){if(y>H+20)return;const fl=Math.sin(e.tt*20)*2;c.save();c.translate(x+12,y-12);
+ c.fillStyle='rgba(255,140,40,.35)';c.beginPath();c.arc(0,0,17,0,7);c.fill();
+ c.fillStyle='#ff7a1a';c.beginPath();c.moveTo(-11,2);c.quadraticCurveTo(-8,-14+fl,0,-20);c.quadraticCurveTo(8,-14-fl,11,2);c.arc(0,2,11,0,Math.PI);c.fill();
+ c.fillStyle='#ffd75e';c.beginPath();c.arc(0,3,7,0,7);c.fill();
+ c.fillStyle='#1a1a1a';c.beginPath();c.arc(-3,2,1.6,0,7);c.arc(3,2,1.6,0,7);c.fill();c.restore()}
+function daruma(x,y,e){c.fillStyle='rgba(0,0,0,.2)';c.beginPath();c.ellipse(x+14,y+1,14,3,0,0,7);c.fill();
+ if(!e.a){c.fillStyle='#d8323a';c.beginPath();c.ellipse(x+14,y-5,16,6,0,0,7);c.fill();return}
+ const st2=Math.sin(ph*.9+e.x)*3;c.fillStyle='#3a2a20';c.beginPath();c.ellipse(x+8+st2,y-2,5,3,0,0,7);c.ellipse(x+20-st2,y-2,5,3,0,0,7);c.fill();
+ c.fillStyle='#d8323a';c.beginPath();c.ellipse(x+14,y-17,14,15,0,0,7);c.fill();
+ c.fillStyle='#fbf3e4';c.beginPath();c.ellipse(x+12,y-20,8,7,0,0,7);c.fill();
+ c.fillStyle='#1a1a1a';c.beginPath();c.arc(x+9,y-21,1.8,0,7);c.arc(x+15,y-21,1.8,0,7);c.fill();
+ c.strokeStyle='#1a1a1a';c.lineWidth=1.4;c.beginPath();c.moveTo(x+6,y-25);c.lineTo(x+11,y-23.5);c.moveTo(x+18,y-25);c.lineTo(x+13,y-23.5);c.stroke();
+ c.strokeStyle='#e9b949';c.lineWidth=1.6;c.beginPath();c.arc(x+14,y-10,5,.3,Math.PI-.3);c.stroke()}
+const OUT=[
+ {n:'ちゃんちゃんこ',j:'#d8323a',in:'#1f2a44',arm:'#1f2a44',p:'#1a1a1f',shoe:'#3a3a3a',vest:1},
+ {n:'スーツ',j:'#3b3e47',in:'#2d3038',sh:'#c9dcf2',tie:'#d8323a',p:'#2a2c33',shoe:'#16161a',suit:1},
+ {n:'羽織袴',j:'#232228',p:'#6d6a74',shoe:'#f4efe4',legW:11,haori:1},
+ {n:'浴衣',j:'#2f4a7a',sh:'#f2ead8',p:'#2f4a7a',shoe:'#a8743f',obi:'#d9a441'},
+ {n:'ヒーロー',j:'#2c62d8',p:'#2c62d8',shoe:'#d8322c',cape:'#d8322c',star:1},
+ {n:'王様',j:'#7b2a8f',p:'#5a1f6a',shoe:'#d9a441',cape:'#c8324f',crown:1,trim:1}
+];
+let outfit=0;try{outfit=Math.min(OUT.length-1,+localStorage.getItem('jiiRunOutfit')||0)}catch(e){}
+function shade(h,k){const n=parseInt(h.slice(1),16);const f=v=>Math.max(0,Math.min(255,Math.round(v*k)));return'rgb('+f(n>>16)+','+f(n>>8&255)+','+f(n&255)+')'}
+function tet(x,y,air,dead,sz=1){
+ const O=OUT[outfit];
+ c.save();c.translate(x,y);
+ if(SHY!==null){c.fillStyle='rgba(0,0,0,.25)';c.beginPath();c.ellipse(14*sz,SHY-y+2,18*sz*(1-Math.min(.5,(SHY-y)/300)),4,0,0,7);c.fill()}
+ c.scale(sz,sz);
+ if(dead)c.rotate(-.25);
+ const a=air?.7:Math.sin(ph)*.75;
+ c.lineCap='round';
+ if(O.cape){const w=Math.sin(ph*.8)*4;c.fillStyle=O.cape;c.beginPath();c.moveTo(4,-52);c.lineTo(22,-52);c.quadraticCurveTo(6,-30,6,-14);c.lineTo(-16+w,-12+w*.5);c.quadraticCurveTo(-12,-36,4,-52);c.fill();c.fillStyle=shade(O.cape,.75);c.beginPath();c.moveTo(4,-52);c.quadraticCurveTo(-8,-34,-16+w,-12+w*.5);c.lineTo(-8+w,-13);c.quadraticCurveTo(-4,-34,4,-52);c.fill()}
+ const leg=(k,col)=>{c.strokeStyle=col;c.lineWidth=O.legW||8;c.beginPath();c.moveTo(14,-26);const fx=14+Math.sin(k)*13,fy=-4+(air?-4:0);c.lineTo(fx,fy);c.stroke();c.fillStyle=O.shoe;c.beginPath();c.ellipse(fx+3,fy+1,7,3.5,0,0,7);c.fill()};
+ leg(-a,shade(O.p,.85));
+ c.strokeStyle=shade(O.arm||O.j,.85);c.lineWidth=7;c.beginPath();c.moveTo(9,-48);c.lineTo(9-Math.sin(a)*12,-31);c.stroke();
+ leg(a,O.p);
+ c.fillStyle=O.j;rr(1,-53,27,31,7);c.fill();
+ if(O.in){c.fillStyle=O.in;rr(5,-48,19,22,3);c.fill()}
+ if(O.suit){c.fillStyle=O.sh;c.beginPath();c.moveTo(8,-53);c.lineTo(20,-53);c.lineTo(14,-41);c.fill();
+  if(O.bow){c.fillStyle=O.tie;c.beginPath();c.moveTo(14,-50);c.lineTo(9,-53);c.lineTo(9,-47);c.closePath();c.moveTo(14,-50);c.lineTo(19,-53);c.lineTo(19,-47);c.fill()}
+  else{c.fillStyle=O.tie;c.beginPath();c.moveTo(12.5,-51);c.lineTo(15.5,-51);c.lineTo(16.5,-36);c.lineTo(14,-33);c.lineTo(11.5,-36);c.fill();c.fillStyle='#ffe58f';c.beginPath();c.moveTo(21,-45);c.lineTo(26,-45);c.lineTo(23.5,-42);c.fill()}
+  c.fillStyle=O.bow?'#1a1a1a':'#ccd1d9';[-44,-38,-32].forEach(b=>{c.beginPath();c.arc(14,b+4,1,0,7);c.fill()})}
+ if(O.vest){c.fillStyle='rgba(255,255,255,.12)';[12,18,24].forEach(v=>c.fillRect(9,-45+v,11,1.5));c.strokeStyle='#b02028';c.lineWidth=2;c.beginPath();c.moveTo(6,-30);c.lineTo(14,-28);c.lineTo(22,-30);c.moveTo(14,-28);c.lineTo(12,-22);c.moveTo(14,-28);c.lineTo(17,-22);c.stroke()}
+ if(O.haori){c.fillStyle='#6d6a74';c.fillRect(3,-30,23,9);c.strokeStyle='#f4efe4';c.lineWidth=3;c.beginPath();c.moveTo(7,-53);c.lineTo(14,-40);c.lineTo(21,-53);c.stroke();c.fillStyle='#fff';c.beginPath();c.arc(12,-39,2.2,0,7);c.arc(16,-39,2.2,0,7);c.arc(6,-47,1.6,0,7);c.arc(23,-47,1.6,0,7);c.fill()}
+ if(O.polo){c.fillStyle='#fff';c.beginPath();c.moveTo(7,-53);c.lineTo(14,-49);c.lineTo(10,-45);c.fill();c.beginPath();c.moveTo(21,-53);c.lineTo(14,-49);c.lineTo(18,-45);c.fill();c.fillStyle='rgba(255,255,255,.8)';c.fillRect(13.3,-49,1.4,8)}
+ if(O.hood){c.fillStyle=shade(O.j,.82);rr(6,-35,17,8,3);c.fill();c.strokeStyle='#fff';c.lineWidth=1.5;c.beginPath();c.moveTo(11,-52);c.lineTo(11,-44);c.moveTo(17,-52);c.lineTo(17,-44);c.stroke()}
+ if(O.obi){c.strokeStyle=O.sh;c.lineWidth=3;c.beginPath();c.moveTo(6,-53);c.lineTo(16,-37);c.moveTo(22,-53);c.lineTo(12,-42);c.stroke();c.fillStyle='rgba(255,255,255,.25)';[[6,-30],[20,-46],[22,-28]].forEach(([u,v])=>{c.beginPath();c.arc(u,v,1.6,0,7);c.fill()});c.fillStyle=O.obi;c.fillRect(1,-36,27,7)}
+ if(O.star){c.fillStyle='#ffd75e';c.beginPath();for(let k=0;k<10;k++){const r=k%2?3:7,t=-Math.PI/2+k*Math.PI/5;c.lineTo(14+Math.cos(t)*r,-41+Math.sin(t)*r)}c.fill();c.fillRect(1,-27,27,3)}
+ if(O.trim){c.fillStyle='#fbf7ee';c.fillRect(11,-53,7,31);c.fillRect(1,-27,27,4);c.fillStyle='#1a1a1a';[-48,-40,-32].forEach(b=>c.fillRect(14,b,1.5,2.5))}
+ c.strokeStyle=O.arm||O.j;c.lineWidth=7;c.beginPath();c.moveTo(20,-48);const hx=20+Math.sin(a)*12+(air?6:0),hy=air?-60:-31;c.lineTo(hx,hy);c.stroke();
+ c.fillStyle='#efc29a';c.beginPath();c.arc(hx,hy,4,0,7);c.fill();
+ if(air){c.strokeStyle='#efc29a';c.lineWidth=2.5;c.beginPath();c.moveTo(hx,hy-2);c.lineTo(hx-2,hy-10);c.moveTo(hx+1,hy-2);c.lineTo(hx+4,hy-10);c.stroke()}
+ c.save();c.translate(15,-52);c.rotate(air?-.12:Math.sin(ph)*.06);
+ if(O.hood){c.fillStyle=shade(O.j,.9);c.beginPath();c.ellipse(0,-27,28,33,0,0,7);c.fill()}
+ c.fillStyle='rgba(255,255,255,.9)';c.beginPath();c.ellipse(0,-27,23,30,0,0,7);c.fill();
+ if(face.naturalWidth)c.drawImage(face,-21,-55,42,57);else{c.fillStyle='#efc29a';c.beginPath();c.ellipse(0,-27,20,27,0,0,7);c.fill()}
+ if(O.crown){c.fillStyle='#ffd75e';c.beginPath();c.moveTo(-13,-52);c.lineTo(-15,-68);c.lineTo(-7,-60);c.lineTo(0,-72);c.lineTo(7,-60);c.lineTo(15,-68);c.lineTo(13,-52);c.fill();c.fillStyle='#e23b5b';c.beginPath();c.arc(0,-57,2.5,0,7);c.fill()}
+ c.restore();c.restore();
+}
+function cake(it){const x=it.x,y=it.y+Math.sin(ph*.2+x*.05)*2;c.fillStyle='rgba(255,215,94,.25)';c.beginPath();c.arc(x+14,y-14,20,0,7);c.fill();
+ c.fillStyle='#f7e3c4';rr(x,y-14,28,14,3);c.fill();c.fillStyle='#ff8fab';c.fillRect(x,y-9,28,3);c.fillStyle='#fff';rr(x+4,y-24,20,11,3);c.fill();
+ c.fillStyle='#e23b5b';c.beginPath();c.arc(x+14,y-25,3,0,7);c.fill();c.fillStyle='#8ec5ff';c.fillRect(x+20,y-32,2,8);c.fillStyle='#ffd75e';c.beginPath();c.ellipse(x+21,y-35,2,3.5,0,0,7);c.fill()}
+function hud(){
+ c.textAlign='right';c.textBaseline='top';c.font='22px "Dela Gothic One",sans-serif';c.fillStyle=TH.hud;c.fillText(String(score()),W-14,12);
+ c.font='12px "M PLUS Rounded 1c",sans-serif';c.fillStyle=TH.hud;c.globalAlpha=.75;c.fillText(DIFF[lvl].n+'  BEST '+best,W-14,38);c.globalAlpha=1;
+ if(p.big){peach({x:104/S,y:44,mv:1});c.textAlign='left';c.textBaseline='middle';c.font='13px "M PLUS Rounded 1c",sans-serif';c.fillStyle=TH.hud;c.fillText('でかじぃじ',104/S+32,31)}
+ {const L=DIFF[lvl].len+T*9,x0=24,x1=W-40,y=H-14,f=Math.min(1,(p.wx-PX)/L);c.fillStyle='rgba(74,18,24,.35)';rr(x0,y-2,x1-x0,4,2);c.fill();c.fillStyle='#ffd75e';rr(x0,y-2,(x1-x0)*f,4,2);c.fill();
+  c.fillStyle='#d8323a';c.fillRect(x1+4,y-14,3,16);c.beginPath();c.moveTo(x1+7,y-14);c.lineTo(x1+20,y-10);c.lineTo(x1+7,y-6);c.fill();
+  c.fillStyle='#fff';c.strokeStyle='#d8323a';c.lineWidth=2;c.beginPath();c.arc(x0+(x1-x0)*f,y,6,0,7);c.fill();c.stroke()}
+ if(stageT>0&&st==='play'){stageT-=1/60;const a=Math.min(1,stageT*2,(2.2-stageT)*4);c.save();c.globalAlpha=Math.max(0,a);c.textAlign='center';c.textBaseline='middle';const fs=Math.min(30,W/14);c.font=fs+'px "Dela Gothic One",sans-serif';c.lineWidth=6;c.lineJoin='round';c.strokeStyle='#3d0a10';c.strokeText(TH.n,W/2,H*.34);c.fillStyle='#ffd75e';c.fillText(TH.n,W/2,H*.34);c.font=(fs*.55)+'px "DotGothic16",monospace';c.strokeText(DIFF[lvl].n+'コース スタート！',W/2,H*.34+fs);c.fillStyle='#fff';c.fillText(DIFF[lvl].n+'コース スタート！',W/2,H*.34+fs);c.restore()}
+ if(bannerT>0){const a=Math.min(1,bannerT*2,(2-bannerT)*4);c.save();c.globalAlpha=a;c.textAlign='center';c.textBaseline='middle';
+  const fs=Math.min(40,W/13);c.font=fs+'px "Dela Gothic One",sans-serif';c.lineWidth=7;c.strokeStyle='#7a1d3e';c.strokeText('HAPPY BIRTHDAY',W/2,H*.3);c.fillStyle='#ffd75e';c.fillText('HAPPY BIRTHDAY',W/2,H*.3);
+  c.font=(fs*.6)+'px "Dela Gothic One",sans-serif';c.strokeText('じぃじ 62歳！',W/2,H*.3+fs*.9);c.fillStyle='#fff';c.fillText('じぃじ 62歳！',W/2,H*.3+fs*.9);c.restore()}
+}
+function draw(){
+ bg();
+ if(st==='title'||st==='outfit'||st==='course'){world();if(st==='title'){SHY=0;c.save();c.translate(Math.max(14,W*.07),GY);c.scale(1.25,1.25);tet(0,0,false,false);c.restore()}return}
+ world();
+ const x0=p.wx+6,x1=x0+PWt();SHY=null;for(const o of ground.concat(plats,blocks,cloud?[cloud]:[]))if(x1>o.x&&x0<o.x+o.w&&o.y>=p.y-1&&(SHY===null||o.y<SHY))SHY=o.y;
+ const sz=p.gt>0?(Math.floor(p.gt*14)%2?(p.big?.65:1):(p.big?1:.65)):(p.big?1:.65);
+ if(!(inv>0&&p.gt<=0&&Math.floor(inv*10)%2))tet(p.sx,p.y,!p.g,st==='over',sz);
+ parts.forEach(q=>{const qx=q.x-(q.w?cam:0);if(q.cake){cake({x:qx,y:q.y+20});return}if(q.txt){c.save();c.globalAlpha=Math.min(1,q.l*2.5);c.textAlign='center';c.textBaseline='middle';c.font='20px "Dela Gothic One",sans-serif';c.lineWidth=5;c.lineJoin='round';c.strokeStyle='#4a1218';c.strokeText(q.txt,qx,q.y);c.fillStyle=q.c;c.fillText(q.txt,qx,q.y);c.restore();return}c.save();c.globalAlpha=Math.min(1,q.l*2);c.fillStyle=q.c;c.translate(qx,q.y);c.rotate(q.r);c.fillRect(-q.s/2,-q.s/4,q.s,q.s/2);c.restore()});
+ hud();
+ if(flash>0){c.fillStyle='rgba(255,255,255,'+(flash*2)+')';c.fillRect(0,0,W,H)}
+}
+let last=performance.now();
+function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;if(st==='title'||st==='outfit'||st==='course'){ph+=dt*12}else update(dt);if(st==='over')update(dt);draw();if(st==='outfit')preview();{const h=st!=='play';if(pad.hidden!==h)pad.hidden=h}requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+
+const lvlEl=document.getElementById('lvl');
+function selLvl(i){lvl=i;best=bests[lvl];try{localStorage.setItem('jiiRunLvl',lvl)}catch(er){}lvlEl.querySelectorAll('button').forEach(b=>b.setAttribute('aria-current',String(+b.dataset.l===lvl)))}
+function goLvl(i){selLvl(i);sfx('cake');reset();openOut()}
+lvlEl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();goLvl(+b.dataset.l)});
+lvlEl.addEventListener('pointerover',e=>{const b=e.target.closest('button');if(b&&+b.dataset.l!==lvl)selLvl(+b.dataset.l)});
+function openCourse(){st='course';bgmStart();showBest();['ovStart','ovOut','ovOver','ovPause','bPause'].forEach(id=>document.getElementById(id).hidden=true);document.getElementById('ovCourse').hidden=false;selLvl(lvl);drawIcons()}
+function drawIcons(){document.querySelectorAll('canvas[data-ico]').forEach(cv2=>{const r=cv2.getBoundingClientRect();if(!r.width)return;const d=window.devicePixelRatio||1;cv2.width=r.width*d;cv2.height=r.height*d;const x2=cv2.getContext('2d');x2.setTransform(d*r.width/56,0,0,d*r.width/56,0,0);c=x2;const k=cv2.dataset.ico,e={a:1,tt:.3,x:0};
+ try{if(k==='d')daruma(14,48,e);else if(k==='k')kuri(14,46,e);else if(k==='c')crow(12,40,e);else if(k==='t'){c.translate(-6,0);kite(10,42,e)}else if(k==='f')fire(16,44,e)}catch(er){}
+ c=mc})}
+document.getElementById('bStart').addEventListener('click',e=>{e.stopPropagation();sfx('cake');openCourse()});
+document.getElementById('bBack2').addEventListener('click',e=>{e.stopPropagation();toTitle()});
+selLvl(lvl);
+const pc=document.getElementById('pc'),pctx=pc.getContext('2d'),grid=document.getElementById('oGrid');
+grid.innerHTML=OUT.map((o,i)=>'<button type="button" data-i="'+i+'"><i style="background:'+o.j+'"></i>'+o.n+'</button>').join('');
+function markOut(){grid.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.i===outfit)));document.getElementById('pName').textContent=OUT[outfit].n}
+grid.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();outfit=+b.dataset.i;try{localStorage.setItem('jiiRunOutfit',outfit)}catch(er){}markOut()});
+markOut();
+function preview(){const r=pc.getBoundingClientRect();if(!r.width)return;const d=window.devicePixelRatio||1;if(pc.width!==Math.round(r.width*d)){pc.width=Math.round(r.width*d);pc.height=Math.round(r.height*d)}
+ SHY=GY;const k=r.height/150;pctx.setTransform(k*d,0,0,k*d,0,0);pctx.clearRect(0,0,r.width/k,150);c=pctx;c.save();c.translate(r.width/k/2-15,128-GY);tet(0,GY,false,false);c.restore();c=mc}
+function openOut(){st='outfit';bgmStart();markOut();document.getElementById('ovStart').hidden=true;document.getElementById('ovCourse').hidden=true;document.getElementById('ovOver').hidden=true;document.getElementById('ovOut').hidden=false}
+document.getElementById('bGo').addEventListener('click',e=>{e.stopPropagation();document.getElementById('ovOut').hidden=true;start()});
+
+document.getElementById('bRetry').addEventListener('click',e=>{e.stopPropagation();start()});
+function toTitle(){reset();st='title';showBest();['ovOver','ovPause','ovOut','ovCourse','bPause'].forEach(id=>document.getElementById(id).hidden=true);document.getElementById('ovStart').hidden=false;bgmStart()}
+function pause(){if(st!=='play')return;st='pause';bgmStop();document.getElementById('bPause').hidden=true;document.getElementById('ovPause').hidden=false}
+function resume(){if(st!=='pause')return;document.getElementById('ovPause').hidden=true;document.getElementById('bPause').hidden=false;st='play';last=performance.now();bgmStart()}
+document.getElementById('bTitle').addEventListener('click',e=>{e.stopPropagation();toTitle()});
+document.getElementById('bBack').addEventListener('click',e=>{e.stopPropagation();openCourse()});
+document.getElementById('bQuit').addEventListener('click',e=>{e.stopPropagation();toTitle()});
+document.getElementById('bResume').addEventListener('click',e=>{e.stopPropagation();resume()});
+document.getElementById('bPause').addEventListener('click',e=>{e.stopPropagation();pause()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+function showBest(){lvlEl.querySelectorAll('.sc').forEach((el,i)=>{el.textContent=bests[i]>0?'BEST '+bests[i]:''})}
+showBest();
+document.addEventListener('pointerdown',ensureAudio,true);document.addEventListener('click',ensureAudio,true);
+document.getElementById('snd').addEventListener('click',e=>{e.stopPropagation();ensureAudio();setSnd(!A.on)});setSnd(A.on);
+const pad=document.getElementById('pad');
+document.addEventListener('pointerdown',e=>{if(st!=='play'||e.target.closest('button'))return;e.preventDefault();jump();
+ if(pad.contains(e.target)){const r=pad.getBoundingClientRect(),d=document.createElement('span');d.className='rp';d.style.left=(e.clientX-r.left)+'px';d.style.top=(e.clientY-r.top)+'px';pad.appendChild(d);setTimeout(()=>d.remove(),500);pad.classList.add('hit');setTimeout(()=>pad.classList.remove('hit'),120)}},{passive:false});
+window.addEventListener('keydown',e=>{ensureAudio();
+ if(!intro.hidden){if(e.code==='Space'||e.code==='Enter'){e.preventDefault();introTap()}return}
+ if(e.code==='Escape'){if(st==='play')pause();else if(st==='pause')resume();else if(st==='outfit')openCourse();else if(st==='course')toTitle();return}
+ if(st==='pause'){if(e.code==='Space'||e.code==='Enter'){e.preventDefault();resume()}return}
+
+ if(st==='course'&&/Arrow(Up|Down|Left|Right)/.test(e.code)){e.preventDefault();selLvl((lvl+(/Up|Left/.test(e.code)?2:1))%3);return}
+ if(st==='course'&&(e.code==='Enter'||e.code==='Space')&&!e.target.closest('button')){e.preventDefault();goLvl(lvl);return}
+ if(st==='title'&&e.code==='Enter'&&!e.target.closest('button')){e.preventDefault();openCourse();return}
+if(e.code==='Space'||e.code==='ArrowUp'){e.preventDefault();if(st==='play')jump();else if(e.repeat)return;else if((st==='over'||st==='clear')&&document.getElementById('ovOver').hidden)return;else if(st==='title'){openCourse()}else{document.getElementById('ovOut').hidden=true;start()}}});
+
+
+const intro=document.getElementById('intro');let iph=1,ipct=0;
+document.documentElement.style.overflow='hidden';
+function iset(n){if(n<=iph&&n!==1)return;iph=n;intro.dataset.p=n;if(n===2)iload();if(n===3){sparks()}}
+const TIPS=['TIPS：鯛を取ると、じぃじが大きくなる！','TIPS：！ブロックは下からたたこう','TIPS：だるまは上から踏めるよ','TIPS：トゲトゲのいが栗は踏めない！','TIPS：鳥居をくぐればゴール！'];
+let tipI=Math.floor(Math.random()*TIPS.length);
+function iload(){const b=document.getElementById('ibar'),r=document.getElementById('irun'),pc=document.getElementById('ipct'),tp=document.getElementById('itip');tp.textContent=TIPS[tipI];
+ const tick=()=>{if(iph!==2)return;ipct=Math.min(100,ipct+1.5+Math.random()*4.5);b.style.width='calc('+ipct+'% - 4px)';r.style.left=ipct+'%';pc.textContent=Math.floor(ipct)+'%';
+  if(Math.random()<.04){tipI=(tipI+1)%TIPS.length;tp.textContent=TIPS[tipI]}
+  if(ipct>=100)setTimeout(()=>iset(3),350);else setTimeout(tick,55)};tick()}
+function sparks(){const p3=document.getElementById('ip3');for(let i=0;i<22;i++){const e=document.createElement('span');e.className='spark';e.textContent='★';e.style.left=(4+Math.random()*92)+'%';e.style.top=(4+Math.random()*80)+'%';e.style.animationDelay=(Math.random()*1.6).toFixed(2)+'s';e.style.fontSize=(10+Math.random()*18).toFixed(0)+'px';p3.appendChild(e)}}
+setTimeout(()=>iset(2),1900);
+function introTap(){if(intro.classList.contains('out'))return;if(iph<3){iset(3);return}
+ ensureAudio();sfx('clear');intro.classList.add('out');setTimeout(()=>{intro.hidden=true;document.documentElement.style.overflow='';bgmStart()},800)}
+intro.addEventListener('click',e=>{e.stopPropagation();introTap()});
+}
+</script>
+</body>
+</html>
