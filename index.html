@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>スーパーじぃじブラザーズ 62</title>
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-icon.png">
@@ -604,6 +604,9 @@ showBest();
 document.addEventListener('pointerdown',ensureAudio,true);document.addEventListener('click',ensureAudio,true);
 document.getElementById('snd').addEventListener('click',e=>{e.stopPropagation();ensureAudio();setSnd(!A.on)});setSnd(A.on);
 const pad=document.getElementById('pad');
+['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
+document.addEventListener('touchmove',e=>{if(e.touches.length>1||e.scale&&e.scale!==1)e.preventDefault()},{passive:false});
+let lastTouch=0;document.addEventListener('touchend',e=>{const n=Date.now();if(n-lastTouch<300)e.preventDefault();lastTouch=n},{passive:false});
 document.addEventListener('pointerdown',e=>{if(st!=='play'||e.target.closest('button'))return;e.preventDefault();jump();
  if(pad.contains(e.target)){const r=pad.getBoundingClientRect(),d=document.createElement('span');d.className='rp';d.style.left=(e.clientX-r.left)+'px';d.style.top=(e.clientY-r.top)+'px';pad.appendChild(d);setTimeout(()=>d.remove(),500);pad.classList.add('hit');setTimeout(()=>pad.classList.remove('hit'),120)}},{passive:false});
 window.addEventListener('keydown',e=>{ensureAudio();
